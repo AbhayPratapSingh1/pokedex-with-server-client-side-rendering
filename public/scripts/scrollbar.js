@@ -37,7 +37,7 @@ export const renderElement = ([tag, attrs, ...content]) => {
 
 
 const fetchPokemonTypes = async () => {
-  return ["dark", "water", "fire", "grass", "poison", "ice", "fly"]
+  return fetch("/pokemon/types").then(data => data.json())
 }
 
 export const renderScollBar = () => {
