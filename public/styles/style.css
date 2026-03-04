@@ -20,7 +20,7 @@
   flex-grow: 1;
   max-height: 50px;
   text-decoration: none;
-  color: #666;
+  /* color: #666; */
 }
 
 .side-bar div .bar {
@@ -257,74 +257,101 @@
 
 .bg-poison {
   background: var(--theme-poison);
+
 }
 
 .bg-grass {
   background: var(--theme-grass);
+
 }
 
 .bg-flying {
   background: var(--theme-flying);
+
 }
 
 .bg-fire {
   background: var(--theme-fire);
+
 }
 
 .bg-water {
   background: var(--theme-water);
+
 }
 
 .bg-bug {
   background: var(--theme-bug);
+
 }
 
 .bg-normal {
   background: var(--theme-normal);
+
 }
 
 .bg-electric {
   background: var(--theme-electric);
+
 }
 
 .bg-ground {
   background: var(--theme-ground);
+
 }
 
 .bg-fairy {
   background: var(--theme-fairy);
+
 }
 
 .bg-fighting {
   background: var(--theme-fighting);
+
 }
 
 .bg-rock {
   background: var(--theme-rock);
+
 }
 
 .bg-steel {
   background: var(--theme-steel);
+
 }
 
 .bg-ice {
   background: var(--theme-ice);
+
 }
 
 .bg-ghost {
   background: var(--theme-ghost);
+
 }
 
 .bg-dragon {
   background: var(--theme-dragon);
+
 }
 
 .bg-psychic {
   background: var(--theme-psychic);
+
 }
 
 .bg-dark {
   background: var(--theme-dark);
+
+}
+
+.bg-all {
+  background: var(--theme-all);
+
+}
+
+.selected {
+  color: white;
 }
 
 .pokemon-type {
