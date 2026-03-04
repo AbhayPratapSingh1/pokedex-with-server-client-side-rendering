@@ -1,4 +1,5 @@
 import { renderElement } from "./renderElements.js";
+import { renderScollBar } from "./scrollbar.js";
 import { capitalize } from "./utilities.js";
 
 
@@ -48,12 +49,48 @@ const fetchPokemon = ({ count, offset }) => {
   }).then((data) => data.json())
 }
 
-window.onload = () => {
+
+const handleInfinityScroll = (pokemonHandler) => {
+
   const cardsHolder = document.querySelector("#cards")
 
-  fetchPokemon({ count: 30, offset: 0 }).then(allPokemon => {
+  cardsHolder.addEventListener("scroll", (e) => {
+
+    const fromBottom = e.target.scrollHeight - e.target.scrollTop
+    const isNotLoading = !pokemonHandler.isFetching
+    if (fromBottom < 3 * window.innerHeight && isNotLoading) {
+      fetchNextPokemons(pokemonHandler)
+    }
+  })
+}
+
+const fetchNextPokemons = (pokemonHandler) => {
+  const cardsHolder = document.querySelector("#cards")
+  pokemonHandler.isFetching = true
+  const count = pokemonHandler.fetchCount
+  const offset = pokemonHandler.addedCount
+
+  fetchPokemon({ count, offset }).then(allPokemon => {
     const cards = allPokemon.map(createPokemonCard);
     const cardsElements = cards.map(renderElement)
     cardsHolder.append(...cardsElements);
+    pokemonHandler.addedCount += allPokemon.length;
+    pokemonHandler.isFetching = false
   })
+}
+
+const pokemonFetchHandler = () => {
+  return {
+    addedCount: 0,
+    pokemons: [],
+    fetchCount: 30,
+    isFetching: false
+  }
+}
+
+window.onload = () => {
+  const pokemonHandler = pokemonFetchHandler()
+  fetchNextPokemons(pokemonHandler)
+  handleInfinityScroll(pokemonHandler)
+  renderScollBar()
 }

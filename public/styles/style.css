@@ -15,21 +15,22 @@
   overflow: scroll;
 }
 
-.side-bar a {
+.side-bar div {
   font-size: 24px;
   flex-grow: 1;
+  max-height: 50px;
   text-decoration: none;
   color: #666;
 }
 
-.side-bar a .bar {
+.side-bar div .bar {
   width: 100%;
   padding: 0.5em 1em;
   display: flex;
   align-items: center;
 }
 
-.side-bar a:hover {
+.side-bar div:hover {
   cursor: pointer;
   background: var(--hover-color);
   color: white;
@@ -51,6 +52,7 @@
 .cards {
   padding: 40px 0px;
   display: flex;
+  height: 100vh;
   gap: 40px;
   margin: 0 auto;
   justify-content: center;
