@@ -39,23 +39,23 @@ const createPokemonCard = ({ name, imageSrc, types, stats }) => {
   ]
 }
 
-const fetchPokemon = ({ count, offset }) => {
-  return fetch("/pokemons", {
-    method: "POST",
-    body: JSON.stringify({ count, offset }),
-    headers: {
-      "Content-Type": "application/json"
-    }
-  }).then((data) => data.json())
+const fetchPokemon = (count = 30, offset = 0, type = "all") => {
+
+  return fetch(`/pokemons?type=${type}&offset=${offset}&count=${count}`)
+    .then((data) => data.json())
 }
 
 
 const handleInfinityScroll = (pokemonHandler) => {
 
+
+
   const cardsHolder = document.querySelector("#cards")
 
   cardsHolder.addEventListener("scroll", (e) => {
-
+    if (pokemonHandler.isDone) {
+      return;
+    }
     const fromBottom = e.target.scrollHeight - e.target.scrollTop
     const isNotLoading = !pokemonHandler.isFetching
     if (fromBottom < 3 * window.innerHeight && isNotLoading) {
@@ -70,7 +70,9 @@ const fetchNextPokemons = (pokemonHandler) => {
   const count = pokemonHandler.fetchCount
   const offset = pokemonHandler.addedCount
 
-  fetchPokemon({ count, offset }).then(allPokemon => {
+  fetchPokemon(count, offset, pokemonHandler.type).then(({ pokemon: allPokemon, done }) => {
+
+    pokemonHandler.isDone = done
     const cards = allPokemon.map(createPokemonCard);
     const cardsElements = cards.map(renderElement)
     cardsHolder.append(...cardsElements);
@@ -84,13 +86,33 @@ const pokemonFetchHandler = () => {
     addedCount: 0,
     pokemons: [],
     fetchCount: 30,
-    isFetching: false
+    isFetching: false,
+    isDone: false,
+    reset() {
+      this.addedCount = 0;
+      this.pokemons = [];
+      this.fetchCount = 30;
+      this.isFetching = false;
+      this.isDone = false;
+    },
+    clearPokemonCards() {
+      const cards = document.querySelector("#cards")
+      cards.replaceChildren()
+    }
+  }
+}
+
+const createFilter = () => {
+  return {
+    type: "fire",
   }
 }
 
 window.onload = () => {
+
   const pokemonHandler = pokemonFetchHandler()
+  const filter = createFilter()
   fetchNextPokemons(pokemonHandler)
   handleInfinityScroll(pokemonHandler)
-  renderScollBar()
+  renderScollBar(pokemonHandler)
 }

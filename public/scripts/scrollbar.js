@@ -1,6 +1,3 @@
-// import { renderElement } from "./renderElements";
-// import { capitalize } from "./utilities"
-
 export const capitalize = (name) => {
   if (!name || name.length === 0) {
     return "";
@@ -40,15 +37,29 @@ const fetchPokemonTypes = async () => {
   return fetch("/pokemon/types").then(data => data.json())
 }
 
-export const renderScollBar = () => {
+export const renderScollBar = (pokemonHandler) => {
   const sideBar = document.querySelector(".side-bar");
 
   fetchPokemonTypes().then((types) => {
+    const allOptionTemplate = [
+      "div", { class: `all-bar`, id: "all" },
+      ["p", { class: "bar" }, "All"]
+    ]
+    const allElement = renderElement(allOptionTemplate)
     const typesButtonTemplates = types.map(type => [
-      "div", { class: `${type.toLowerCase()}-bar`, href: "grass.html" },
+      "div", { class: `${type.toLowerCase()}-bar`, id: type.toLowerCase() },
       ["p", { class: "bar" }, capitalize(type)]
     ])
+
     const typesButtonElements = typesButtonTemplates.map(renderElement)
-    sideBar.append(...typesButtonElements)
+    typesButtonElements.forEach(element => {
+      element.addEventListener("click", (e) => {
+        console.log("reseting ");
+        pokemonHandler.clearPokemonCards()
+        pokemonHandler.type = element.id;
+        pokemonHandler.reset();
+      })
+    });
+    sideBar.append(allElement, ...typesButtonElements)
   })
 }
