@@ -1,12 +1,9 @@
 const capitalize = (name) => {
-  if (typeof name === "number") {
-    return name + ""
-  }
-  if (name.length === 0) {
+  if (!name || name.length === 0) {
     return "";
   }
-
-  return name[0].toUpperCase() + name.slice(1);
+  const text = name.toString()
+  return text[0].toUpperCase() + text.slice(1);
 };
 
 const multichild = [
@@ -18,24 +15,31 @@ const multichild = [
   ]
 ]
 
-const renderElement = ([tag, attrs, content]) => {
+let i = 0
+const renderElement = (data) => {
+
+
+
+
+  const [tag, attrs, ...content] = data
 
   const element = document.createElement(tag);
+
   for (const [key, value] of Object.entries(attrs)) {
     element.setAttribute(key, value)
   }
-
-  if (!content) {
+  if (content.length === 0) {
     return element
   }
 
-  if (typeof content === "string") {
+  if (typeof content[0] === "string") {
     element.textContent = content
     return element
   }
 
   const childs = content.map(renderElement)
   element.append(...childs)
+
   return element
 }
 
@@ -43,16 +47,16 @@ const createStats = (stats) => {
   return Object.entries(stats).map(([stat, value]) => {
     return [
       "tr", { class: "field" },
+
       [
-        [
-          "td", { class: "property" },
-          capitalize(stat)
-        ],
-        [
-          "td", { class: "prop-detail" },
-          capitalize(value)
-        ],
-      ]
+        "td", { class: "property" },
+        capitalize(stat)
+      ],
+      [
+        "td", { class: "prop-detail" },
+        capitalize(value)
+      ],
+
     ]
   })
 }
@@ -60,14 +64,14 @@ const createStats = (stats) => {
 const createStatTable = (stats) => {
   return [
     "table", { class: "details" },
+
     [
-      [
-        "tbody", {},
-        [
-          ...createStats(stats)
-        ]
-      ]
+      "tbody", {},
+
+      ...createStats(stats)
+
     ]
+
   ]
 }
 
@@ -81,69 +85,65 @@ const createTypes = (types) => {
 const createHeading = (name, types) => {
   return [
     "div", { class: "heading" },
+
     [
-      [
-        "p", { class: "name" },
-        capitalize(name)
-      ],
-      [
-        "div", { class: "poke-type" },
-        createTypes(types)
-      ]
+      "p", { class: "name" },
+      capitalize(name)
+    ],
+    [
+      "div", { class: "poke-type" },
+      ...createTypes(types)
     ]
+
   ]
 }
 
 const createDescription = (name, types, stats) => {
   return [
     "div", { class: "description" },
-    [
-      createHeading(name, types),
-      createStatTable(stats)
-    ]
+
+    createHeading(name, types),
+    createStatTable(stats)
+
   ]
 }
 
 const createPokemonImageContainer = (imageSrc, name) => {
   return [
-
     "div", { class: "image-container" },
     [
-      [
-        "img", { class: "poke-image", src: imageSrc, alt: capitalize(name) },
-        ""
-      ]
+      "img", { class: "poke-image", src: imageSrc, alt: capitalize(name) }
     ]
+
   ]
 }
 
 const createPokemonCard = ({ name, imageSrc, types, stats }) => {
-  console.log([name, imageSrc, types, stats]);
-
   return [
     "section", { class: "card" },
-    [
-      createPokemonImageContainer(imageSrc, name),
-      createDescription(name, types, stats)
-    ]
+    createPokemonImageContainer(imageSrc, name),
+    createDescription(name, types, stats)
+
   ]
 }
 
-const renderPokemon = () => {
-  fetch("/pokemon/pokemons.json").then((data) => data.json()).then((data) => {
-    const body = document.querySelector("body")
-    const cards = data.slice(1260).map(pokemon => createPokemonCard(pokemon))
+const fetchPokemon = () => {
+  return fetch("/pokemon/pokemons.json").then((data) => data.json()).then(data => data.slice(0, 151))
+}
+
+const renderPokemonCards = (drawTo) => {
+  fetchPokemon().then((data) => {
+    const cards = data.map(pokemon => createPokemonCard(pokemon))
+
     const cardsHolder = [
       "div", { class: "cards" },
-      cards
+      ...cards
     ]
-    body.append(renderElement(cardsHolder));
+    drawTo.append(renderElement(cardsHolder));
   })
 }
 
 window.onload = () => {
-
-  const body = document.querySelector("body")
-
-  renderPokemon()
+  const body = document.querySelector("body");
+  renderPokemonCards(body);
 }
