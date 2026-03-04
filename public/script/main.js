@@ -42,13 +42,6 @@ const createStats = (stats) => {
   })
 }
 
-const createStatTable = (stats) => {
-  return [
-    "table", { class: "details" },
-    ["tbody", {}, ...createStats(stats)]
-  ]
-}
-
 const createTypes = (types) => {
   const dt = types.map(type => (
     ["div", { class: `pokemon-type bg-${type.toLowerCase()}` }, capitalize(type)]
@@ -56,19 +49,18 @@ const createTypes = (types) => {
   return dt
 }
 
-const createHeading = (name, types) => {
-  return [
-    "div", { class: "heading" },
-    ["p", { class: "name" }, capitalize(name)],
-    ["div", { class: "poke-type" }, ...createTypes(types)]
-  ]
-}
-
 const createDescription = (name, types, stats) => {
   return [
     "div", { class: "description" },
-    createHeading(name, types),
-    createStatTable(stats)
+    [
+      "div", { class: "heading" },
+      ["p", { class: "name" }, capitalize(name)],
+      ["div", { class: "poke-type" }, ...createTypes(types)]
+    ],
+    [
+      "table", { class: "details" },
+      ["tbody", {}, ...createStats(stats)]
+    ]
   ]
 }
 
@@ -88,7 +80,15 @@ const createPokemonCard = ({ name, imageSrc, types, stats }) => {
 }
 
 const fetchPokemon = ({ count, offset }) => {
-  return fetch("/pokemon/pokemons.json").then((data) => data.json()).then(data => data.slice(0, 151))
+  return fetch("/pokemons", {
+    method: "POST",
+    body: JSON.stringify({ count, offset }),
+    headers: {
+      "Content-Type": "application/json"
+    }
+  })
+    .then((data) => data.json())
+    .then(data => data.slice(0, 151))
 }
 
 const renderPokemonCards = (toDraw, allPokemon) => {
