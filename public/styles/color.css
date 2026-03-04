@@ -1,0 +1,22 @@
+:root {  
+  --hover-color: red;
+  --theme-all: dimgray;
+  --theme-poison: mediumpurple;
+  --theme-grass: mediumseagreen;
+  --theme-flying: steelblue;
+  --theme-fire: goldenrod;
+  --theme-water: dodgerblue;
+  --theme-bug: brown;
+  --theme-normal: gray;
+  --theme-electric: hsl(51deg 73% 50%);
+  --theme-ground: peru;
+  --theme-fairy: hotpink;
+  --theme-fighting: crimson;
+  --theme-rock: dimgray;
+  --theme-steel: steelblue;
+  --theme-ice: darkcyan;
+  --theme-dragon: mediumaquamarine;
+  --theme-psychic: orange;
+  --theme-ghost: black;
+  --theme-dark: slategray;
+}
