@@ -1,10 +1,8 @@
 import { renderElement } from "./renderElements.js";
 
-export const capitalize = (name) => {
-  if (!name || name.length === 0) {
-    return "";
-  }
-  const text = name.toString()
+export const capitalize = (text) => {
+  if (!text || text.length === 0) return "";
+
   return text[0].toUpperCase() + text.slice(1);
 };
 
@@ -13,7 +11,7 @@ const createStats = (stats) => {
     return [
       "p", { class: "field" },
       ["span", { class: "property" }, capitalize(stat)],
-      ["span", { class: "prop-detail" }, capitalize(value)],
+      ["span", { class: "prop-detail" }, capitalize(value.toString())],
     ]
   })
 }
@@ -46,7 +44,6 @@ const createType = (type) => {
 
 
 const fetchPokemon = (count = 30, offset = 0, type = "all") => {
-
   return fetch(`/pokemons?type=${type}&offset=${offset}&count=${count}`)
     .then((data) => data.json())
 }

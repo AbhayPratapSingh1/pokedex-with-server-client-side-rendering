@@ -1,41 +1,10 @@
-const capitalize = (name) => {
-  if (!name || name.length === 0) {
-    return "";
-  }
-  const text = name.toString()
-  return text[0].toUpperCase() + text.slice(1);
-};
-
-const createElement = (tag, attrs) => {
-  const element = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs)) {
-    element.setAttribute(key, value)
-  }
-  return element
-}
-
-const renderElement = ([tag, attrs, ...content]) => {
-  const element = createElement(tag, attrs)
-
-  if (content.length === 0) {
-    return element;
-  }
-
-  if (typeof content[0] === "string") {
-    element.textContent = content
-    return element
-  }
-
-  const childs = content.map(renderElement)
-  element.append(...childs)
-
-  return element
-}
-
+import { renderElement } from "./renderElements.js";
+import { capitalize } from "./utilities.js";
 
 const fetchPokemonTypes = async () => {
   return fetch("/pokemon/types").then(data => data.json())
 }
+
 const addEventListenerToSideBar = (pokemonHandler, fetchNextPokemons) => {
   const sidebar = document.querySelector(".side-bar");
   sidebar.addEventListener("click", (e) => {
