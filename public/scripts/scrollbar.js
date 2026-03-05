@@ -40,10 +40,6 @@ const createSideBarElements = (sideBarTemplates) => {
   return elements
 }
 
-const addSideBarEventListners = (pokemonHandler, fetchNextPokemons) => {
-  addEventListenerToSideBar(pokemonHandler, fetchNextPokemons)
-}
-
 const renderSideBarElements = (elements) => {
   const sideBar = document.querySelector(".side-bar");
   sideBar.append(...elements);
@@ -54,5 +50,5 @@ export const renderScollBar = (pokemonHandler, fetchNextPokemons) => {
     .then(sideBarTemplates)
     .then(createSideBarElements)
     .then(renderSideBarElements)
-    .then(() => addSideBarEventListners(pokemonHandler, fetchNextPokemons))
+    .then(() => addEventListenerToSideBar(pokemonHandler, fetchNextPokemons))
 }
