@@ -1,4 +1,4 @@
-export const capitalize = (name) => {
+const capitalize = (name) => {
   if (!name || name.length === 0) {
     return "";
   }
@@ -14,7 +14,7 @@ const createElement = (tag, attrs) => {
   return element
 }
 
-export const renderElement = ([tag, attrs, ...content]) => {
+const renderElement = ([tag, attrs, ...content]) => {
   const element = createElement(tag, attrs)
 
   if (content.length === 0) {
@@ -36,40 +36,54 @@ export const renderElement = ([tag, attrs, ...content]) => {
 const fetchPokemonTypes = async () => {
   return fetch("/pokemon/types").then(data => data.json())
 }
-const addEventListenerToSideBar = (typesButtonElements, pokemonHandler, fetchNextPokemons) => {
-  typesButtonElements.forEach(element => {
-    element.addEventListener("click", () => {
+const addEventListenerToSideBar = (pokemonHandler, fetchNextPokemons) => {
+  const sidebar = document.querySelector(".side-bar");
+  sidebar.addEventListener("click", (e) => {
+    const targeted = e.target.closest("button")
 
-      const previous = document.querySelector(`#${pokemonHandler.type}`)
-      previous.classList.remove(`bg-${previous.id}`, "selected")
+    const previous = document.querySelector(`#${pokemonHandler.type}`)
 
-      element.classList.add(`bg-${element.id}`, "selected")
+    previous.classList.remove(`bg-${previous.id}`, "selected")
+    targeted.classList.add(`bg-${targeted.id}`, "selected")
 
-      pokemonHandler.type = element.id;
-      pokemonHandler.reset();
+    pokemonHandler.type = targeted.id;
+    pokemonHandler.reset();
 
-      fetchNextPokemons(pokemonHandler)
-    })
-  });
+    fetchNextPokemons(pokemonHandler)
+  })
 }
 
+const sideBarTemplates = (types) => {
+  const allOptionTemplate = [
+    "button", { class: `all-bar bg-all selected`, id: "all" },
+    ["p", { class: "bar" }, "All"]
+  ]
+  const typesButtonTemplates = types.map(type => [
+    "button", { class: `${type.toLowerCase()}-bar`, id: type.toLowerCase() },
+    ["p", { class: "bar" }, capitalize(type)]
+  ])
+
+  return [allOptionTemplate, ...typesButtonTemplates]
+}
+
+const createSideBarElements = (sideBarTemplates) => {
+  const elements = sideBarTemplates.map(renderElement)
+  return elements
+}
+
+const addSideBarEventListners = (pokemonHandler, fetchNextPokemons) => {
+  addEventListenerToSideBar(pokemonHandler, fetchNextPokemons)
+}
+
+const renderSideBarElements = (elements) => {
+  const sideBar = document.querySelector(".side-bar");
+  sideBar.append(...elements);
+}
 
 export const renderScollBar = (pokemonHandler, fetchNextPokemons) => {
-  const sideBar = document.querySelector(".side-bar");
-
-  fetchPokemonTypes().then((types) => {
-    const allOptionTemplate = [
-      "div", { class: `all-bar bg-all selected`, id: "all" },
-      ["p", { class: "bar" }, "All"]
-    ]
-    const allElement = renderElement(allOptionTemplate)
-    const typesButtonTemplates = types.map(type => [
-      "div", { class: `${type.toLowerCase()}-bar`, id: type.toLowerCase() },
-      ["p", { class: "bar" }, capitalize(type)]
-    ])
-
-    const typesButtonElements = typesButtonTemplates.map(renderElement)
-    addEventListenerToSideBar(typesButtonElements, pokemonHandler, fetchNextPokemons)
-    sideBar.append(allElement, ...typesButtonElements)
-  })
+  fetchPokemonTypes()
+    .then(sideBarTemplates)
+    .then(createSideBarElements)
+    .then(renderSideBarElements)
+    .then(() => addSideBarEventListners(pokemonHandler, fetchNextPokemons))
 }

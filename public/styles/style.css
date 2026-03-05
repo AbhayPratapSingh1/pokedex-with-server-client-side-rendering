@@ -15,22 +15,22 @@
   overflow: scroll;
 }
 
-.side-bar div {
+.side-bar button {
   font-size: 24px;
   flex-grow: 1;
   max-height: 50px;
   text-decoration: none;
-  /* color: #666; */
+  border: none;
 }
 
-.side-bar div .bar {
+.side-bar button .bar {
   width: 100%;
   padding: 0.5em 1em;
   display: flex;
   align-items: center;
 }
 
-.side-bar div:hover {
+.side-bar button:hover {
   cursor: pointer;
   background: var(--hover-color);
   color: white;
