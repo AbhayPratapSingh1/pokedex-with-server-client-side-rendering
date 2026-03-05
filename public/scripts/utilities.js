@@ -44,6 +44,7 @@ const createType = (type) => {
 
 
 const fetchPokemon = (count = 30, offset = 0, type = "all") => {
+
   return fetch(`/pokemons?type=${type}&offset=${offset}&count=${count}`)
     .then((data) => data.json())
 }
